@@ -1,0 +1,33 @@
+{
+    "title": "Booking.com Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of Booking.com search result URLs. (e.g. https://www.booking.com/searchresults.html?dest_id=-1456928&dest_type=city)",
+            "editor": "requestListSources",
+            "default": [{"url": "https://www.booking.com/searchresults.html?dest_id=-1456928&dest_type=city"}],
+            "prefill": [{"url": "https://www.booking.com/searchresults.html?dest_id=-1456928&dest_type=city"}]
+        },
+        "maxItems": {
+            "title": "Max Items",
+            "type": "integer",
+            "description": "Maximum number of properties to extract",
+            "editor": "number",
+            "minimum": 1,
+            "default": 100,
+            "prefill": 100
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings. Residential proxies are highly recommended.",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true },
+            "prefill": { "useApifyProxy": true }
+        }
+    },
+    "required": ["startUrls"]
+}

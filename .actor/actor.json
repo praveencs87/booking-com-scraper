@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "booking-com-scraper",
+    "title": "Booking.com Scraper",
+    "description": "Scrape hotel listings, prices, ratings, and availability from Booking.com search results. Ideal for competitive pricing intelligence.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "Booking.com Scraper: Extract Hotel Listings & Prices",
+    "seoDescription": "Scrape Booking.com search results to extract hotel prices, availability, ratings, and room types. Essential for OTAs and hospitality pricing intelligence.",
+    "categories": ["TRAVEL", "DATA_EXTRACTION"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 2048
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 4096,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "lead-extracted",
+            "pricePerEvent": 0.002,
+            "description": "Charged per property extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Properties Dataset",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["name", "price", "rating", "reviewCount", "location"]
+                    }
+                }
+            }
+        }
+    }
+}

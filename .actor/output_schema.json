@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Booking.com Scraper Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Properties",
+            "type": "string",
+            "description": "Dataset containing scraped hotel properties",
+            "template": "default"
+        }
+    }
+}
